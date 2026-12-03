@@ -1,7 +1,7 @@
 """Helpers to lift blocks (tables, paragraphs) out of the v1 report markdown."""
 import re
 from pathlib import Path
-SRC = Path(__file__).resolve().parents[3] / "work" / "original.md"
+SRC = Path(__file__).resolve().parent / "v1_source.md"
 TEXT = SRC.read_text()
 
 def between(start, end):
