@@ -1,13 +1,6 @@
 # CHAPTER FOUR: SYSTEM DESIGN AND IMPLEMENTATION
 
-This chapter presents the design of the proposed system and its implementation. The design covers:
-- the overall architecture;
-- the program (control) design, with the answering algorithm, its flowchart and the sequence of messages;
-- the input design;
-- the output design;
-- the database design;
-- the knowledge base design;
-- the menu design.
+This chapter presents the design of the proposed system and its implementation. The design covers the overall architecture; the program (control) design, with the answering algorithm, its flowchart and the sequence of messages; the input design; the output design; the database design; the knowledge base design; and the menu design.
 
 The implementation section then describes the tools used, how each module was built, and the screens of the finished system.
 
@@ -25,16 +18,11 @@ The design was guided by the requirements in Section 3.4 and by six objectives:
 
 The system follows a three-tier architecture: presentation, application and data (Figure 4.1).
 
-![Figure 4.1: System architecture](figures/fig_architecture.png){width=6in}
+![Figure 4.1: System architecture](figures/fig_architecture.png){width=5.2in}
 
 **Presentation tier.** The student chat and the staff console are web pages written with Next.js and TypeScript, and exported as static files. They run in any modern browser.
 
-**Application tier.** A Python FastAPI server serves the pages and a JSON application programming interface (API). Its chat engine contains:
-- the normaliser;
-- the embedder, which runs the all-MiniLM-L6-v2 model through ONNX Runtime;
-- the retriever;
-- the guard and decision logic;
-- the office router.
+**Application tier.** A Python FastAPI server serves the pages and a JSON application programming interface (API). Its chat engine contains the normaliser; the embedder, which runs the all-MiniLM-L6-v2 model through ONNX Runtime; the retriever; the guard and decision logic; and the office router.
 
 The server also contains the authentication and evaluation modules.
 
@@ -48,7 +36,7 @@ An optional rewording service (OpenAI or Gemini) can be switched on when interne
 
 The core of the system is the algorithm that turns a student's question into a reply. Figure 4.2 is its flowchart, and the steps are described below.
 
-![Figure 4.2: Flowchart of the answering algorithm](figures/fig_flowchart.png){width=4.5in}
+![Figure 4.2: Flowchart of the answering algorithm](figures/fig_flowchart.png){width=3.6in}
 
 {{between:**Step 1: Normalisation.**|The decision step in pseudocode:}}
 
@@ -85,167 +73,68 @@ Figure 4.3 shows the messages exchanged between components when a student asks a
 4. The chat engine reads the answer, source and office from the database and inserts a chat log row.
 5. The reply returns through the API to the page, which displays the answer card.
 
-![Figure 4.3: Sequence diagram for answering a question](figures/fig_sequence.png){width=6in}
+![Figure 4.3: Sequence diagram for answering a question](figures/fig_sequence.png){width=5.2in}
 
 ## 4.4 Input Design
 
 Input design specifies the data the system accepts, the forms through which it is entered, and the checks applied to it. The system has five input forms: one for students and four for staff. Each is shown below as a layout design, followed by the specification of its fields. The forms as implemented appear in Section 4.10.
 
-### 4.4.1 Student question form
+### 4.4.1 Input forms
 
-The student question form (Figure 4.4) is a single text box at the bottom of the chat screen. A student can type a question, or tap one of the suggested questions shown when the chat opens.
+Figure 4.4 shows the layout of four of the forms:
+- **the student question form**, a single text box at the bottom of the chat screen, with suggested questions that can be tapped instead of typing;
+- **the staff sign-in form**, required before any staff page is shown;
+- **the office contact form**, which records the details shown to students in a referral. Unconfirmed fields are left empty, so the chatbot says that the details are not in its records rather than showing an unverified number;
+- **the review queue action**, which shows each unanswered question with its closest existing answer, and lets staff add the question as another wording of that answer, write a new answer, or dismiss it.
 
-![Figure 4.4: Input design of the student question form](figures/in_chat.png){width=5.4in}
+![Figure 4.4: Input designs: student question, staff sign-in, office contact and review action forms](figures/comp_inputs_small.png){width=6in}
 
-### 4.4.2 Staff sign-in form
+Figure 4.5 shows the answer (knowledge base entry) form, used to add a new answer or edit an existing one. Every answer must name its official source.
 
-Staff sign in with a username and password (Figure 4.5) before any staff page is shown.
+![Figure 4.5: Input design of the answer form](figures/in_answer.png){width=3.9in}
 
-![Figure 4.5: Input design of the staff sign-in form](figures/in_login.png){width=5in}
-
-### 4.4.3 Answer (knowledge base entry) form
-
-The answer form (Figure 4.6) is used to add a new answer or edit an existing one. Every answer must name its official source.
-
-![Figure 4.6: Input design of the answer form](figures/in_answer.png){width=5.2in}
-
-### 4.4.4 Office contact form
-
-The office contact form (Figure 4.7) records the details shown to students in a referral. Fields with no confirmed value are left empty, and the chatbot then says that the details are not in its records, rather than showing an unverified number.
-
-![Figure 4.7: Input design of the office contact form](figures/in_office.png){width=5in}
-
-### 4.4.5 Review queue action
-
-For each unanswered question, the review queue (Figure 4.8) shows the closest existing answer and three actions:
-- add the question as another wording of that answer;
-- write a new answer;
-- dismiss it.
-
-![Figure 4.8: Input design of the review queue action](figures/in_review.png){width=5.2in}
-
-### 4.4.6 Input specification and validation
+### 4.4.2 Input specification and validation
 
 Table 4.1 specifies every input field, its type and the validation applied.
 
 Table: Table 4.1: Input specification and validation
 
-| Form | Field | Type | Length / values | Validation |
-|---|---|---|---|---|
-| Student question | Question | Text | 1 to 500 characters | Required; trimmed; over-long or empty input rejected |
-| Student question | Session ID | Text | Random, up to 64 characters | Generated by the browser; identifies no person |
-| Student question | Rating | Number | +1 or -1 | Must refer to an existing chat log entry |
-| Staff sign-in | Username | Text | 1 to 64 characters | Required; must match a staff account |
-| Staff sign-in | Password | Text (hidden) | 1 to 128 characters | Required; checked against a salted PBKDF2 hash |
-| Change password | New password | Text (hidden) | At least 8 characters | Must be entered twice identically |
-| Answer | ID | Text | e.g. adm-004 | Unique; generated if empty |
-| Answer | Topic | Choice | One of 11 topics | Required |
-| Answer | Main question | Text | Required | Must not be empty |
-| Answer | Other wordings | Text list | One per line | Optional; duplicates removed |
-| Answer | Answer text | Text | Required | Must not be empty |
-| Answer | Source URL, title, date | Text | URL and free text | Source URL expected for every active answer |
-| Answer | Office | Choice | One of the defined offices | Optional |
-| Answer | Status | Choice | active or draft | Draft answers are never shown to students |
-| Answer | Featured | Yes/No | | Featured answers appear as suggested questions |
-| Answer | Confidence | Choice | high or medium | Records how the fact was collected |
-| Answer | Checked on | Date | YYYY-MM-DD | Date a person confirmed the live page |
-| Office | Name | Text | Required | Must not be empty |
-| Office | E-mail, phone, location, description | Text | Optional | Left empty when not confirmed |
-| Review action | Selected questions, target answer | Identifiers | | Must refer to open review items and an existing answer |
+| Form | Fields | Validation |
+|---|---|---|
+| Student question | Question (text); rating (+1/-1) | Question required, 1 to 500 characters; rating must refer to an existing log entry |
+| Staff sign-in | Username; password | Both required; password checked against a salted PBKDF2 hash |
+| Change password | Current and new password (twice) | New password at least 8 characters, entered twice identically |
+| Answer | ID, topic, main question, other wordings, answer, source URL/title/date, office, status, featured, confidence, checked on | ID unique; topic, question and answer required; source expected for active answers; draft answers never shown to students |
+| Office | Name, e-mail, phone, location, description | Name required; unconfirmed contacts left empty |
+| Review action | Selected questions; target answer | Must refer to open review items and an existing answer |
 
 ## 4.5 Output Design
 
-Output design specifies what the system presents to its users and in what form. The student receives three kinds of output:
-- the answer card;
-- the fallback (referral) card;
-- the "Why this answer?" explanation.
+Output design specifies what the system presents to its users and in what form. The student receives three kinds of output: the answer card, the fallback (referral) card and the "Why this answer?" explanation.
 
-Staff receive reports:
-- the chat log;
-- the review queue;
-- the overview dashboard;
-- the evaluation report;
-- the sources and missing-facts report.
+Staff receive reports: the chat log, the review queue, the overview dashboard, the evaluation report and the sources and missing-facts report.
 
-### 4.5.1 Answer card
+### 4.5.1 Output layouts
 
-When the best score is at least 0.51, the student sees an answer card (Figure 4.9). It contains:
-- the topic;
-- the stored answer;
-- the source page with its title and date;
-- up to two related questions;
-- buttons to rate the answer, copy it, or see why it was chosen.
+Figure 4.6 shows the four main output layouts.
+- **Answer card**, shown when the best score is at least 0.51. It contains the topic, the stored answer, the source page with its title and date, up to two related questions, and buttons to rate the answer, copy it, or see why it was chosen.
+- **Fallback (referral) card**, shown when the best score is below 0.51. It states that the answer is not yet available, names the most relevant office with its contacts, and suggests related questions. A question naming another university gets a short reply that the chatbot covers only EBSU.
+- **"Why this answer?" explanation.** It shows how the question was read after normalisation, the closest stored questions with their scores, and where the best score sits relative to the 0.51 answer line.
+- **Chat log report** for staff. It lists each question with its time, decision, matched answer, score and suggested office, and can be filtered by decision, date and text.
 
-![Figure 4.9: Output design of the answer card](figures/out_answer.png){width=5.6in}
+![Figure 4.6: Output designs: answer card, fallback card, explanation and chat log report](figures/comp_outputs.png){width=6in}
 
-### 4.5.2 Fallback (referral) card
-
-When the best score is below 0.51, the student sees a fallback card (Figure 4.10). It states that the answer is not yet available, names the most relevant office with its contacts, and suggests related questions. When a question names another university, a short card explains that the chatbot covers only EBSU.
-
-![Figure 4.10: Output design of the fallback card](figures/out_fallback.png){width=5.6in}
-
-### 4.5.3 "Why this answer?" explanation
-
-The explanation panel (Figure 4.11) shows:
-- how the chatbot read the question after normalisation;
-- the closest stored questions with their scores;
-- the position of the best score relative to the 0.51 answer line.
-
-This makes every decision transparent.
-
-![Figure 4.11: Output design of the "Why this answer?" explanation](figures/out_why.png){width=5.6in}
-
-### 4.5.4 Staff reports
-
-The chat log report (Figure 4.12) lists each question with its time, the decision (answered or fell back), the matched answer, the score and the office suggested. It can be filtered by decision, date and text.
-
-![Figure 4.12: Output design of the chat log report](figures/out_chatlog.png){width=6in}
-
-The evaluation report (Figure 4.13) presents the results of the held-out test:
-- the knowledge base size;
-- the test set;
-- top-1 accuracy, answered-correctly rate, wrong-answer rate, out-of-scope rejection, fallback rate and overall accuracy.
-
-These are followed by charts comparing simpler approaches, accuracy by topic and writing style, the threshold sweep and the confusion summary by topic.
-
-![Figure 4.13: Output design of the evaluation report](figures/out_evaluation.png){width=6in}
-
-The other staff outputs are:
-- **the overview dashboard:** number of answers, questions asked, the share answered, items waiting for review, questions per day and the most asked topics;
-- **the review queue:** unanswered and poorly rated questions grouped by similarity, each with the closest answer;
-- **the sources report:** every official page used, with the information still missing.
-
-### 4.5.5 Output specification
-
-Table: Table 4.2: Output specification
-
-| Output | User | Content | Trigger |
-|---|---|---|---|
-| Answer card | Student | Topic, answer, source (URL, title, date), related questions, rating buttons | Best score at least 0.51 |
-| Fallback card | Student | "I don't have that yet", office name and contacts, related questions | Best score below 0.51 |
-| Other-institution reply | Student | Statement that the chatbot covers EBSU only | Question names another institution |
-| Small-talk reply | Student | Short greeting or thanks | Greeting, thanks or goodbye |
-| Why this answer? | Student | Normalised question, closest matches and scores, answer line | Student opens the panel |
-| Overview dashboard | Staff | Counts, answered share, review count, questions per day, top topics | Staff opens Overview |
-| Chat log | Staff | Time, question, decision, matched answer, score, office | Staff opens Chat log |
-| Review queue | Staff | Grouped unanswered questions with counts and closest answer | Staff opens Needs review |
-| Evaluation report | Staff | Test-set measures, baseline comparison, topic and style results, confusion summary | Staff opens or re-runs Evaluation |
-| Sources report | Staff | Official pages used; missing facts and conflicts | Staff opens Sources |
-| Export file | Staff | Knowledge base as JSON or CSV | Staff chooses Export |
+The other staff outputs are the overview dashboard, the review queue, the evaluation report (Chapter Five) and the sources report.
 
 ## 4.6 Database Design
 
 ### 4.6.1 Choice of database
 
-SQLite was chosen as the database management system, for four reasons:
-- it needs no separate server;
-- it stores the whole database in one file that is easy to back up;
-- it supports transactions;
-- with write-ahead logging, a power cut does not corrupt the data.
+SQLite was chosen as the database management system, for four reasons: it needs no separate server; it stores the whole database in one file that is easy to back up; it supports transactions; and with write-ahead logging, a power cut does not corrupt the data.
 
-The database has nine tables. Figure 4.14 is the entity relationship diagram, and Tables 4.3 to 4.10 specify each table.
+The database has nine tables. Figure 4.7 is the entity relationship diagram, and Tables 4.2 to 4.5 specify the tables.
 
-![Figure 4.14: Entity relationship diagram of the database](figures/fig_erd.png){width=6in}
+![Figure 4.7: Entity relationship diagram of the database](figures/fig_erd.png){width=5.4in}
 
 ### 4.6.2 Relationships
 
@@ -256,13 +145,11 @@ The tables are related as follows:
 - An **administrator** can have many sign-in **sessions** (one-to-many).
 - The **evaluation runs**, **embedding cache** and **meta** tables stand alone.
 
-The design is in third normal form:
-- each wording is stored once, in `kb_variants`, rather than as repeated columns;
-- office details are stored once, in `offices`, and referenced by identifier.
+The design is in third normal form: each wording is stored once, in `kb_variants`, rather than as repeated columns; and office details are stored once, in `offices`, and referenced by identifier.
 
 ### 4.6.3 Table specifications
 
-Table: Table 4.3: offices table
+Table: Table 4.2: offices table
 
 | Field | Data type | Constraint | Description |
 |---|---|---|---|
@@ -278,7 +165,7 @@ Table: Table 4.3: offices table
 | priority | INTEGER | Not null, default 100 | Order used when several offices match |
 | updated_by | TEXT | | Staff member who last edited the office |
 
-Table: Table 4.4: kb_entries table (knowledge base answers)
+Table: Table 4.3: kb_entries table (knowledge base answers)
 
 | Field | Data type | Constraint | Description |
 |---|---|---|---|
@@ -299,15 +186,7 @@ Table: Table 4.4: kb_entries table (knowledge base answers)
 | updated_at | TEXT | Not null | Date and time last changed |
 | updated_by | TEXT | | Who last changed it (seed or a staff username) |
 
-Table: Table 4.5: kb_variants table (alternative wordings)
-
-| Field | Data type | Constraint | Description |
-|---|---|---|---|
-| id | INTEGER | Primary key, auto-increment | Wording identifier |
-| entry_id | TEXT | Foreign key to kb_entries.id, cascade delete | Entry this wording belongs to |
-| text | TEXT | Not null | Another way of asking the question |
-
-Table: Table 4.6: chat_logs table
+Table: Table 4.4: chat_logs table
 
 | Field | Data type | Constraint | Description |
 |---|---|---|---|
@@ -326,87 +205,53 @@ Table: Table 4.6: chat_logs table
 | resolved_entry_id | TEXT | | Answer that resolved the review item |
 | rephrased | INTEGER | Not null, default 0 | 1 if the optional online rewording was used |
 
-Table: Table 4.7: admins table
-
-| Field | Data type | Constraint | Description |
-|---|---|---|---|
-| id | INTEGER | Primary key, auto-increment | Staff account identifier |
-| username | TEXT | Not null, unique | Sign-in name |
-| password_hash | TEXT | Not null | PBKDF2-SHA256 hash (200,000 iterations) |
-| salt | TEXT | Not null | Random salt for the hash |
-| created_at | TEXT | Not null | Date the account was created |
-
-Table: Table 4.8: admin_sessions table
-
-| Field | Data type | Constraint | Description |
-|---|---|---|---|
-| token | TEXT | Primary key | Random session token, sent as an HttpOnly cookie |
-| admin_id | INTEGER | Foreign key to admins.id, cascade delete | Account signed in |
-| created_at | TEXT | Not null | Sign-in time |
-| expires_at | TEXT | Not null | Expiry time (12 hours after sign-in) |
-
-Table: Table 4.9: eval_runs table
-
-| Field | Data type | Constraint | Description |
-|---|---|---|---|
-| id | INTEGER | Primary key, auto-increment | Evaluation run identifier |
-| created_at | TEXT | Not null | Date and time of the run |
-| split | TEXT | Not null | Question set used (test) |
-| kb_size | INTEGER | Not null | Number of answers at the time |
-| params | TEXT (JSON) | Not null | Blend weight and threshold used |
-| metrics | TEXT (JSON) | Not null | All measures, by topic and style, and the errors |
-
-Table: Table 4.10: embedding_cache and meta tables
+Table: Table 4.5: Other tables (wordings, staff accounts, sessions, evaluation runs, cache and settings)
 
 | Table | Field | Data type | Constraint | Description |
 |---|---|---|---|---|
-| embedding_cache | text | TEXT | Primary key | A stored wording |
-| embedding_cache | vector | BLOB | Not null | Its 384-number sentence vector, so it is not recomputed |
-| meta | key | TEXT | Primary key | Setting name, e.g. kb_seed_hash |
-| meta | value | TEXT | | Setting value |
+| kb_variants | id | INTEGER | Primary key, auto-increment | Wording identifier |
+| kb_variants | entry_id | TEXT | Foreign key to kb_entries.id, cascade delete | Entry this wording belongs to |
+| kb_variants | text | TEXT | Not null | Another way of asking the question |
+| admins | id | INTEGER | Primary key, auto-increment | Staff account identifier |
+| admins | username | TEXT | Not null, unique | Sign-in name |
+| admins | password_hash, salt | TEXT | Not null | PBKDF2-SHA256 hash (200,000 iterations) and its random salt |
+| admins | created_at | TEXT | Not null | Date the account was created |
+| admin_sessions | token | TEXT | Primary key | Random session token, sent as an HttpOnly cookie |
+| admin_sessions | admin_id | INTEGER | Foreign key to admins.id, cascade delete | Account signed in |
+| admin_sessions | created_at, expires_at | TEXT | Not null | Sign-in time and expiry (12 hours later) |
+| eval_runs | id | INTEGER | Primary key, auto-increment | Evaluation run identifier |
+| eval_runs | created_at, split, kb_size | TEXT, TEXT, INTEGER | Not null | When it ran, which question set, how many answers |
+| eval_runs | params, metrics | TEXT (JSON) | Not null | Settings used; all measures, by topic and style, and the errors |
+| embedding_cache | text, vector | TEXT, BLOB | Primary key (text) | A stored wording and its 384-number sentence vector |
+| meta | key, value | TEXT | Primary key (key) | Internal settings, e.g. kb_seed_hash |
 
 ## 4.7 Knowledge Base Design
 
-{{between:## 3.9 Knowledge Base Design|Table 3.3: Knowledge base contents by topic}}
+Each knowledge base entry holds one main question, its alternative wordings, one answer, its source (address, title and date), the responsible office, a confidence level and a curator's note. Alternative wordings let one answer match many phrasings; for example, "How much is the EBSU Post-UTME form?" is also stored as "What is the price of the EBSU screening form?". The knowledge base has 106 entries with 384 wordings, drawn from 47 official pages (Table 4.6); fourteen are featured as suggested questions. The uneven spread reflects what the official pages publish: admission is well documented, while hostels and examinations are barely covered.
 
-{{table:Table 3.3|Table 4.11: Knowledge base contents by topic}}
+{{table:Table 3.3|Table 4.6: Knowledge base contents by topic}}
 
-{{between:: Table 3.3: Knowledge base contents by topic|## 3.10 Interface Design}}
+Nine offices are defined for referrals, each with routing keywords and only the contact details found on official pages; where none were found, as for the Bursary Unit, the chatbot says so rather than showing an unverified number. The lexicon of Pidgin and SMS forms has 70 phrases and 144 words, plus 37 protected words that spelling correction never changes.
 
 ## 4.8 Menu Design
 
-Figure 4.15 shows the menu structure of the system.
+Figure 4.8 shows the menu structure of the system.
 
-**The student area** needs no account. It offers:
-- the chat;
-- browse topics;
-- offices and contacts;
-- an explanation of how the chatbot works.
+**The student area** needs no account. It offers the chat, browse topics, offices and contacts and an explanation of how the chatbot works.
 
 The student's recent questions are kept in the browser.
 
-**The staff console** opens only after sign-in. It has seven pages:
-- Overview;
-- Knowledge base;
-- Needs review;
-- Chat log;
-- Evaluation;
-- Sources;
-- Settings.
+**The staff console** opens only after sign-in. It has seven pages: Overview, Knowledge base, Needs review, Chat log, Evaluation, Sources and Settings.
 
-![Figure 4.15: Menu structure of the system](figures/fig_menu_structure.png){width=6in}
+![Figure 4.8: Menu structure of the system](figures/fig_menu_structure.png){width=5.0in}
 
-The interface follows four design rules:
-- a light theme with a warm off-white background and one accent colour;
-- plain words, such as "answer line" instead of "threshold";
-- the same layout on every page;
-- a layout that adapts to phone screens, where the side panels fold away.
+The interface follows four design rules: a light theme with a warm off-white background and one accent colour; plain words, such as "answer line" instead of "threshold"; the same layout on every page; and a layout that adapts to phone screens, where the side panels fold away.
 
 ## 4.9 System Implementation
 
 ### 4.9.1 Development environment and tools
 
-Table: Table 4.12: Tools and libraries used
+Table: Table 4.7: Tools and libraries used
 
 | Layer | Tool (version) | Purpose |
 |---|---|---|
@@ -421,65 +266,36 @@ Table: Table 4.12: Tools and libraries used
 | Icons and motion | Phosphor Icons 2, Motion 14 | One icon set; gentle animation that respects reduced-motion settings |
 | Testing | pytest; Playwright with Chromium | Automated tests, screenshots, offline test |
 
-The tools were chosen for the following reasons:
-- **Python** has mature libraries for embeddings and numerical scoring.
-- **FastAPI** gives a fast, typed web API with little code.
-- **ONNX Runtime** runs the all-MiniLM-L6-v2 model without installing PyTorch, which keeps the installation small. Its vectors are the same as those of the sentence-transformers library: the installer checks a reference sentence on every start and requires a cosine similarity above 0.99.
-- **SQLite** needs no database server.
-- **Next.js with TypeScript** gives a typed, component-based interface that is exported as plain files, so the laptop runs a single Python process.
+Python was chosen for its mature numerical and embedding libraries, FastAPI for a fast typed API, ONNX Runtime to run all-MiniLM-L6-v2 without PyTorch (giving the same vectors as sentence-transformers, checked on every start), SQLite because it needs no server, and Next.js with TypeScript for a typed interface exported as plain files.
 
-{{between:## 4.4 Implementation of the Modules|## 4.5 System Testing}}
+### 4.9.2 Implementation of the modules
+
+Table 4.8 summarises how each module was implemented. Key listings are available in the project repository.
+
+Table: Table 4.8: Implementation of the modules
+
+| Module (file) | Implementation |
+|---|---|
+| Knowledge loader (`knowledge/*.json`) | Answers, offices and the Pidgin/SMS lexicon are kept as version-controlled files and loaded into SQLite at start-up; staff edits in the console are preserved |
+| Normaliser (`normalizer.py`) | Cleans the text, applies phrase rules (longest first) then word rules, turns digits between words into words, and corrects unknown words against the knowledge base vocabulary with RapidFuzz; every change is reported for the explanation panel |
+| Embedder (`embedder.py`) | Tokenises with the model's tokenizer, runs all-MiniLM-L6-v2 through ONNX Runtime in batches, mean-pools and normalises the vectors; vectors of stored wordings are cached in the database |
+| Retriever (`retriever.py`) | Holds the 384 wording vectors and a character n-gram TF-IDF index; computes both similarities, blends them and keeps each entry's best wording, in a few milliseconds |
+| Chat engine (`engine.py`) | Small talk, other-institution guard, 0.51 threshold, office routing and logging; groups review items with cosine similarity of at least 0.82 and rebuilds the index when staff add a wording |
+| Web API (`main.py`) | Public endpoints for chat, feedback, questions, topics and offices; staff endpoints for answers, logs, review, evaluation, offices, import and export, protected by a session cookie; PBKDF2-SHA256 passwords with 200,000 iterations |
+| Interfaces (Next.js) | Student pages (chat, topics, offices, how it works) and seven staff pages; recent questions are kept only in the student's browser |
+| Installer (`run.py`) | One command creates the Python environment, verifies the model checksum and output, builds the pages, loads the knowledge base, runs the evaluation and starts the server; `--check` confirms offline readiness |
+
+
 
 ## 4.10 Screens of the Implemented System
 
-The screens below were taken from the running system during a labelled demonstration session. Each one corresponds to an input or output design in Sections 4.4 and 4.5.
+Figures 4.9 and 4.10 show the main screens of the implemented system, which correspond to the designs in Sections 4.4 and 4.5.
 
-![Figure 4.16: Student chat home screen, with suggested questions](figures/shot_chat_home.png){width=6in}
+![Figure 4.9: Student screens of the implemented system](figures/comp_student_screens.png){width=6in}
 
-![Figure 4.17: Answer to a Pidgin question, with its source page](figures/shot_answer_pidgin.png){width=6in}
-
-![Figure 4.18: The "Why this answer?" panel](figures/shot_why.png){width=6in}
-
-![Figure 4.19: Fallback for a question the knowledge base cannot answer](figures/shot_fallback.png){width=6in}
-
-![Figure 4.20: Reply to a question about another university](figures/shot_other_inst.png){width=6in}
-
-![Figure 4.21: Browse topics page](figures/shot_topics.png){width=6in}
-
-![Figure 4.22: Offices and contacts page](figures/shot_offices.png){width=6in}
-
-![Figure 4.23: Staff sign-in page](figures/shot_login.png){width=6in}
-
-![Figure 4.24: Staff console overview](figures/shot_overview.png){width=6in}
-
-![Figure 4.25: Knowledge base list](figures/shot_knowledge.png){width=6in}
-
-![Figure 4.26: Answer editor](figures/shot_editor.png){width=6in}
-
-![Figure 4.27: Needs review queue](figures/shot_review.png){width=6in}
-
-![Figure 4.28: Chat log](figures/shot_logs.png){width=6in}
-
-![Figure 4.29: Sources and missing facts page](figures/shot_sources.png){width=6in}
-
-![Figure 4.30: Settings page with office contacts](figures/shot_settings.png){width=6in}
-
-![Figure 4.31: Student chat on a phone](figures/shot_mobile.png){width=4.4in}
+![Figure 4.10: Staff screens of the implemented system](figures/comp_staff_screens.png){width=6in}
 
 <!-- renumber:
-### 4.4.1 Knowledge base and loading => ### 4.9.2 Knowledge base and loading
-### 4.4.2 Normaliser => ### 4.9.3 Normaliser
-### 4.4.3 Embedder => ### 4.9.4 Embedder
-### 4.4.4 Retriever => ### 4.9.5 Retriever
-### 4.4.5 Chat engine => ### 4.9.6 Chat engine
-### 4.4.6 Application programming interface => ### 4.9.7 Application programming interface
-### 4.4.7 Student interface and staff console => ### 4.9.8 Student interface and staff console
-### 4.4.8 One-command installer => ### 4.9.9 One-command installer
-Step 1 of the algorithm in Section 3.7.4 => Step 1 of the algorithm in Section 4.3.1
-the chat (Figures 4.7 to 4.11) => the chat (Figures 4.16 to 4.20)
-browse topics (Figure 4.12) => browse topics (Figure 4.21)
-offices and contacts (Figure 4.13) => offices and contacts (Figure 4.22)
-The staff console has seven pages (Figures 4.14 to 4.21) => The staff console has seven pages (Figures 4.23 to 4.30)
-(Table 3.3) => (Table 4.11)
+(Table 3.3) => (Table 4.6)
 score(*q*, *v*) = α · cos(*E*(*q*), *E*(*v*)) + (1 − α) · cos(*C*(*q*), *C*(*v*)) (3.1) => ::: {custom-style="Equation"}\nscore(*q*, *v*) = α · cos(*E*(*q*), *E*(*v*)) + (1 − α) · cos(*C*(*q*), *C*(*v*))          (4.1)\n:::
 -->

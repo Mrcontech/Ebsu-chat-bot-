@@ -2,14 +2,7 @@
 
 ## 1.1 Background of the Study
 
-Every academic session, a university receives the same questions from thousands of prospective and current students:
-
--   how much the screening form costs;
--   what the cut-off mark is for a course;
--   how to print an admission letter;
--   where to pay school fees;
--   how to apply for a transcript;
--   whom to contact when something goes wrong.
+Every academic session, a university receives the same questions from thousands of prospective and current students: how much the screening form costs, what the cut-off mark is for a course, how to print an admission letter, where to pay school fees, how to apply for a transcript and whom to contact when something goes wrong.
 
 The answers usually exist somewhere: on a web page, in a notice, in a handbook or with a particular office. The difficulty for the student is finding the right answer, in time, without travelling to campus or waiting for an office to reply.
 
@@ -20,13 +13,7 @@ Ebonyi State University (EBSU), Abakaliki, has grown over four decades:
 -   After Ebonyi State was created in 1996, it became Ebonyi State University College in 1998.
 -   It became a full university under the Ebonyi State University Law No. 7 of 1999 (Ebonyi State University, n.d.-a).
 
-The university now lists ten faculties, from Science and Engineering to Law and Clinical Medicine (Ebonyi State University, n.d.-b). It publishes information for students on its main website and on several separate portals:
-
--   an EBSU portal for student login and admission status;
--   a registration portal for admission applications and acceptance fees;
--   a transcript application portal;
--   an online services portal;
--   a learning management system (Ebonyi State University, n.d.-c).
+The university now lists ten faculties, from Science and Engineering to Law and Clinical Medicine (Ebonyi State University, n.d.-b). It publishes information for students on its main website and on several separate portals: an EBSU portal for student login and admission status; a registration portal for admission applications and acceptance fees; a transcript application portal; an online services portal; and a learning management system (Ebonyi State University, n.d.-c).
 
 This information is valuable but spread out, and a student has to know which site or office holds which answer.
 
@@ -58,14 +45,7 @@ Students who need information about EBSU face several difficulties:
 4.  **General-purpose generative chatbots are not a safe substitute.** They need internet access, and a generated answer about a local fee or deadline may sound confident but be wrong, with no source the student can check.
 5.  **Staff cannot see what students need.** When questions go to many offices by phone, email and in person, nobody has a record of which questions are asked most often or which ones the university's published information fails to answer.
 
-No conversational enquiry service was found among the official EBSU pages consulted for this study. There is therefore a need for an enquiry system that is:
-
--   available at any time;
--   understands the way students actually write;
--   answers only from official information, with sources;
--   says honestly when it does not know and points the student to the right office;
--   can be maintained by university staff without programming;
--   works even where internet access is unreliable.
+No conversational enquiry service was found among the official EBSU pages consulted for this study. There is therefore a need for an enquiry system that is available at any time; understands the way students actually write; answers only from official information, with sources; says honestly when it does not know and points the student to the right office; can be maintained by university staff without programming; and works even where internet access is unreliable.
 
 ## 1.3 Aim and Objectives of the Study
 
@@ -91,35 +71,13 @@ The specific objectives are:
 
 ## 1.5 Scope of the Study
 
-The study covers the design, implementation and evaluation of an enquiry chatbot for EBSU with two kinds of users:
+The study covers the design, implementation and evaluation of an enquiry chatbot for EBSU with two kinds of users: students, both prospective and current; and staff administrators, who maintain the knowledge base.
 
--   students, both prospective and current;
--   staff administrators, who maintain the knowledge base.
-
-The knowledge base covers eleven topics:
-
--   admission (Post-UTME screening, cut-off marks, direct entry, supplementary admission, acceptance and documentation);
--   school fees and payment;
--   portal registration;
--   faculties, departments and courses;
--   postgraduate studies;
--   examinations and results;
--   transcripts and certificates;
--   hostels;
--   student life;
--   contacts;
--   general information about the university.
+The knowledge base covers eleven topics: admission (Post-UTME screening, cut-off marks, direct entry, supplementary admission, acceptance and documentation); school fees and payment; portal registration; faculties, departments and courses; postgraduate studies; examinations and results; transcripts and certificates; hostels; student life; contacts; and general information about the university.
 
 The chatbot understands English questions, including Nigerian Pidgin expressions, SMS abbreviations and common misspellings.
 
-The study does not cover:
-
--   personal student records (such as individual results or fee balances);
--   making payments;
--   signing in to the university's portals;
--   voice input;
--   languages other than English and Pidgin;
--   information about other institutions.
+The study does not cover: personal student records (such as individual results or fee balances), making payments, signing in to the university's portals, voice input, languages other than English and Pidgin and information about other institutions.
 
 The system is deployed on a single computer and does not require the internet. An optional feature can reword answers with an online language model when a connection and an access key are available.
 
@@ -132,32 +90,19 @@ The system is deployed on a single computer and does not require the internet. A
 
 ## 1.7 Definition of Terms
 
-**Chatbot:** A computer program that interacts with users through natural-language conversation.
-
-**Knowledge base:** The collection of question-and-answer pairs from which the chatbot draws its answers. Each pair has alternative wordings of the question, an answer and its source.
-
-**Retrieval-based chatbot:** A chatbot that answers by finding the most similar stored question and returning its stored answer, rather than generating new text.
-
-**Sentence embedding:** A list of numbers (a vector) that represents the meaning of a sentence. Sentences with similar meanings have vectors that point in similar directions.
-
-**Character n-gram:** A sequence of n consecutive characters within a word. For example, "fee" contains the 3-gram "fee" and is part of the 4-gram " fee" (with a space marking the word start). Matching on n-grams tolerates spelling mistakes.
-
-**Cosine similarity:** A measure of how similar two vectors are, based on the angle between them. It ranges from -1 to 1, with 1 meaning they point in the same direction.
-
-**Answer threshold (answer line):** The minimum matching score at which the chatbot gives a stored answer. Below it, the chatbot falls back.
-
-**Fallback:** The chatbot's response when it is not confident. It says that it does not have the answer yet, gives the contact details of the most relevant office, and queues the question for staff review.
-
-**Out-of-scope question:** A question that the knowledge base does not answer, such as a question about another university or about information EBSU has not published.
-
-**Normalisation:** Rewriting a question before matching, for example changing "wetin" to "what" and correcting "admsn" to "admission".
-
-**Nigerian Pidgin:** An English-based contact language widely spoken in Nigeria, for example "How I go check my admission?" for "How do I check my admission?".
-
-**Top-1 accuracy:** The percentage of answerable questions for which the chatbot's best match is the correct knowledge-base entry.
-
-**Development set and test set:** Two separate sets of questions with known correct answers. The development set is used to choose the system's settings. The test set is used once, at the end, to measure performance on questions the system was not tuned on.
-
+- **Chatbot:** A computer program that interacts with users through natural-language conversation.
+- **Knowledge base:** The collection of question-and-answer pairs from which the chatbot draws its answers. Each pair has alternative wordings of the question, an answer and its source.
+- **Retrieval-based chatbot:** A chatbot that answers by finding the most similar stored question and returning its stored answer, rather than generating new text.
+- **Sentence embedding:** A list of numbers (a vector) that represents the meaning of a sentence. Sentences with similar meanings have vectors that point in similar directions.
+- **Character n-gram:** A sequence of n consecutive characters within a word. For example, "fee" contains the 3-gram "fee" and is part of the 4-gram " fee" (with a space marking the word start). Matching on n-grams tolerates spelling mistakes.
+- **Cosine similarity:** A measure of how similar two vectors are, based on the angle between them. It ranges from -1 to 1, with 1 meaning they point in the same direction.
+- **Answer threshold (answer line):** The minimum matching score at which the chatbot gives a stored answer. Below it, the chatbot falls back.
+- **Fallback:** The chatbot's response when it is not confident. It says that it does not have the answer yet, gives the contact details of the most relevant office, and queues the question for staff review.
+- **Out-of-scope question:** A question that the knowledge base does not answer, such as a question about another university or about information EBSU has not published.
+- **Normalisation:** Rewriting a question before matching, for example changing "wetin" to "what" and correcting "admsn" to "admission".
+- **Nigerian Pidgin:** An English-based contact language widely spoken in Nigeria, for example "How I go check my admission?" for "How do I check my admission?".
+- **Top-1 accuracy:** The percentage of answerable questions for which the chatbot's best match is the correct knowledge-base entry.
+- **Development set and test set:** Two separate sets of questions with known correct answers. The development set is used to choose the system's settings. The test set is used once, at the end, to measure performance on questions the system was not tuned on.
 
 ## 1.8 Organisation of the Work
 

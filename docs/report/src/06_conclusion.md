@@ -2,24 +2,20 @@
 
 ## 6.1 Summary
 
-This study designed and implemented a web-based, AI-powered chatbot for student enquiry services at Ebonyi State University, Abakaliki. It was motivated by a practical problem. Information that students need about admission, fees, registration, courses, examinations, transcripts and contacts is spread across a main website, five portals and several offices; some of it is unpublished or inconsistent; and keyword search cannot cope with the way students write.
+This study designed and implemented a web-based, AI-powered chatbot for student enquiry services at Ebonyi State University, Abakaliki. It was motivated by a practical problem. Information that students need is spread across a main website, five portals and several offices; some of it is unpublished or inconsistent; and keyword search cannot cope with the way students write.
 
-**Chapter One** introduced the study, stated the problem, and set out the aim and five objectives.
+**Chapter One** stated the problem, the aim and five objectives.
 
 **Chapter Two** reviewed the literature:
-- The conceptual framework explained chatbots and their classification, student enquiry services, natural language processing and text normalisation, information retrieval, character n-grams, sentence embeddings, similarity measures, confidence thresholds and Nigerian Pidgin.
-- The theoretical framework rested on the vector space model, the Technology Acceptance Model and the DeLone and McLean model of information systems success.
-- The empirical review examined twenty-three studies, nine of them from Africa, and identified the gap this study fills.
+- a conceptual framework of chatbots, retrieval, embeddings, normalisation and Nigerian Pidgin;
+- a theoretical framework built on the vector space model, the Technology Acceptance Model and the DeLone and McLean model;
+- an empirical review of twenty-three studies, nine of them from Africa.
 
-**Chapter Three** described the iterative prototyping methodology. It analysed the existing enquiry system and the proposed system, with diagrams of their components and relationships and their advantages and disadvantages, and specified the requirements of the new system.
+**Chapter Three** analysed the existing and proposed systems with diagrams, and specified the requirements.
 
-**Chapter Four** presented the design of the system and its implementation in Python (FastAPI), Next.js (TypeScript) and SQLite:
-- the architecture, the answering algorithm and the sequence of operations;
-- the input forms, the output screens and reports, the nine-table database and the menu structure.
+**Chapter Four** presented the architecture, algorithm, input, output, database and menu designs, and the implementation in Python (FastAPI), Next.js (TypeScript) and SQLite.
 
-**Chapter Five** reported the testing and evaluation:
-- all functional test cases and automated tests passed;
-- on 282 held-out questions the chatbot handled 78.0% correctly, against 61.7% for keyword search, with a median response time of 5.8 milliseconds.
+**Chapter Five** reported the results. All tests passed, and the chatbot handled 78.0% of 282 held-out questions correctly, against 61.7% for keyword search.
 
 ## 6.2 Summary of Achievements
 
@@ -61,58 +57,26 @@ The achievements of the study are itemised below against the objectives stated i
 
 The study set out to provide EBSU students with an enquiry service that is accurate, accountable, available at all times, forgiving of how they write, maintainable by staff and independent of internet access. The achievements in Section 6.2 show that all five objectives were met.
 
-It is concluded that a retrieval-based chatbot over a small, curated and source-cited knowledge base is a practical and effective way to provide student enquiry services in a Nigerian university:
-- It answered most student questions correctly, including questions in Pidgin and SMS shorthand.
-- It declined most questions it could not answer, instead of guessing.
-- It clearly outperformed the keyword search on which FAQ pages rely.
-- It did all of this on an ordinary laptop with no internet connection and no recurring cost.
+It is concluded that a retrieval-based chatbot over a small, curated and source-cited knowledge base is a practical and effective way to provide student enquiry services in a Nigerian university: It answered most student questions correctly, including questions in Pidgin and SMS shorthand; It declined most questions it could not answer, instead of guessing; It clearly outperformed the keyword search on which FAQ pages rely; and It did all of this on an ordinary laptop with no internet connection and no recurring cost.
 
-The remaining errors come mainly from three sources:
-- answers that differ by a single detail;
-- questions about information the university has not published;
-- Pidgin sentence structure.
+The remaining errors come mainly from three sources: answers that differ by a single detail, questions about information the university has not published and Pidgin sentence structure.
 
 All three can be reduced by improving the content of the knowledge base, which the system makes easy for staff to do.
 
-## 6.4 Contribution to Knowledge
+The study contributes a curated, source-cited EBSU knowledge base with a documented list of unpublished and conflicting information; a hybrid retrieval method suited to Nigerian students' writing; a reusable evaluation protocol for enquiry chatbots, with separate development and test sets, out-of-scope questions and tuned baselines; and an offline, low-cost deployment model that a Nigerian university can run on existing hardware.
 
-This study contributes the following:
+## 6.4 Recommendations
 
-1. **A curated EBSU knowledge base.** It contains 106 question-and-answer pairs (384 wordings), each tied to an official source, together with a documented list of unpublished information and of conflicts between the university's own pages.
-2. **A hybrid retrieval method suited to Nigerian students' writing.** It combines Pidgin/SMS normalisation, sentence embeddings and character n-grams. On held-out questions, it outperformed keyword search, embeddings alone and n-grams alone.
-3. **A reusable evaluation protocol for enquiry chatbots.** It uses:
-   - separate development and test sets;
-   - deliberately out-of-scope questions;
-   - baselines tuned in the same way;
-   - results by topic and by writing style.
-4. **An offline, low-cost deployment model.** A Nigerian university can run an AI enquiry service on existing hardware, with student questions kept on its own machine.
+The following are recommended to Ebonyi State University:
 
-## 6.5 Recommendations
+1. **Verify before deployment:** check each answer against its live official page and record the date of the check.
+2. **Publish the missing information,** starting with school fee amounts, hostel arrangements, course registration steps and the contacts of the Bursary, Admission Unit and Student Affairs; each published fact turns a fallback into an answer.
+3. **Resolve conflicting pages,** such as the two acceptance-fee figures.
+4. **Assign an owner to the knowledge base,** such as the ICT Centre, to review unanswered questions weekly, with each office confirming its answers every session.
+5. **Merge closely related answers,** such as the cut-off mark entries, to remove the most common error.
+6. **Pilot the system during admission** at a help desk, then host it on the university network.
+7. **Secure and back up the system,** and re-evaluate it with anonymised real questions and the student questionnaire.
 
-The following are recommended to Ebonyi State University and to anyone deploying the system:
+## 6.5 Suggestions for Further Work
 
-1. **Verify before deployment.** Each answer should be checked against its live official page and the date of the check recorded, because the facts were collected from search-engine excerpts.
-2. **Publish the missing information.** The university should publish the information students need most, starting with:
-   - school fee amounts;
-   - hostel arrangements;
-   - course registration steps;
-   - the contact details of the Bursary, the Admission Unit and Student Affairs.
-
-   Each published fact turns a fallback into an answer.
-3. **Resolve conflicting pages,** such as the two acceptance-fee figures, so that the website and the chatbot agree.
-4. **Assign an owner to the knowledge base.** One office, such as the ICT Centre or an information desk in the Registry, should review the queue of unanswered questions weekly. Each office should confirm its answers at the start of every session.
-5. **Merge closely related answers,** for example the separate cut-off mark entries, into single answers that list every course. This removes the most common type of error.
-6. **Pilot the system during the admission period** at a help desk, then host it on the university network for campus-wide access.
-7. **Secure and back up the system.** Change the default administrator password and back up the database file regularly.
-8. **Re-evaluate with real questions.** After a period of use, re-evaluate the system with a new test set built from anonymised real questions in the chat log, and with the student questionnaire.
-
-## 6.6 Suggestions for Further Work
-
-Further work could:
-1. serve the chatbot over the campus Wi-Fi network so that students can use it on their own phones;
-2. grow the Pidgin lexicon from real questions, test a multilingual sentence-embedding model, and add support for Igbo;
-3. re-rank the closest matches with a more precise model to separate near-identical entries;
-4. connect the chatbot to the student portal, with proper authentication, so that it can answer questions about a student's own registration or results;
-5. offer the same knowledge base through WhatsApp or SMS where internet access allows;
-6. investigate grounded generative answering that combines several answers while citing every source;
-7. automatically flag answers that refer to past sessions or dates.
+Further work could serve the chatbot over the campus Wi-Fi so that students can use their own phones; grow the Pidgin lexicon from real questions, test a multilingual embedding model and add Igbo; re-rank the closest matches with a more precise model to separate near-identical entries; connect the chatbot, with proper authentication, to the student portal for personal queries; offer the knowledge base through WhatsApp or SMS; and automatically flag answers that refer to past sessions or dates.

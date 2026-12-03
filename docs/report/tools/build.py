@@ -199,10 +199,26 @@ def postprocess(path: Path, toc_entries, lot=(), lof=()):
         format_table(t)
     limit = Inches(TEXT_WIDTH_IN)
     for s in doc.inline_shapes:
+        s.width = int(s.width * 0.78); s.height = int(s.height * 0.78)
         if s.width > limit:
             r = limit / s.width
             s.width = int(s.width * r); s.height = int(s.height * r)
     for p in doc.paragraphs:
+        if p.style.name in ("Heading 2", "Heading 3"):
+            p.paragraph_format.space_before = Pt(8)
+            p.paragraph_format.space_after = Pt(2)
+        if p.style.name == "Image Caption":
+            p.paragraph_format.space_after = Pt(6)
+        if p.style.name in ("Body Text", "First Paragraph"):
+            p.paragraph_format.space_after = Pt(3)
+        if p.style.name == "Reference":
+            p.paragraph_format.line_spacing = 1.0
+            p.paragraph_format.space_after = Pt(3)
+            for r in p.runs:
+                r.font.size = Pt(11)
+        if p.style.name == "Compact":
+            p.paragraph_format.line_spacing = 1.15
+            p.paragraph_format.space_after = Pt(1)
         if p.style.name == "Source Code":
             p.paragraph_format.line_spacing = 1.0
             for r in p.runs:
@@ -296,7 +312,12 @@ def main():
             mapping = [tuple(x.strip() for x in l.split("=>")) for l in m.group(1).strip().splitlines() if "=>" in l]
         text = expand(raw)
         for old, new in mapping:
-            text = text.replace(old, new.replace("\\n", "\n"))
+            if old.startswith("re:"):
+                text = re.sub(old[3:], new.replace("\\n", "\n"), text, flags=re.M)
+            else:
+                text = text.replace(old, new.replace("\\n", "\n"))
+        if f != "08_appendices.md":
+            text = text.replace("Appendix C", "Appendix A").replace("Appendix D", "Appendix B")
         parts.append(text.strip() + "\n")
     md = "\n\n".join(parts)
     fixes = SRC / "renumber.txt"

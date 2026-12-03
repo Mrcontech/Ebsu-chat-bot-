@@ -186,14 +186,7 @@ LIST OF ABBREVIATIONS
 
 ## 1.1 Background of the Study
 
-Every academic session, a university receives the same questions from thousands of prospective and current students:
-
--   how much the screening form costs;
--   what the cut-off mark is for a course;
--   how to print an admission letter;
--   where to pay school fees;
--   how to apply for a transcript;
--   whom to contact when something goes wrong.
+Every academic session, a university receives the same questions from thousands of prospective and current students: how much the screening form costs, what the cut-off mark is for a course, how to print an admission letter, where to pay school fees, how to apply for a transcript and whom to contact when something goes wrong.
 
 The answers usually exist somewhere: on a web page, in a notice, in a handbook or with a particular office. The difficulty for the student is finding the right answer, in time, without travelling to campus or waiting for an office to reply.
 
@@ -204,13 +197,7 @@ Ebonyi State University (EBSU), Abakaliki, has grown over four decades:
 -   After Ebonyi State was created in 1996, it became Ebonyi State University College in 1998.
 -   It became a full university under the Ebonyi State University Law No. 7 of 1999 (Ebonyi State University, n.d.-a).
 
-The university now lists ten faculties, from Science and Engineering to Law and Clinical Medicine (Ebonyi State University, n.d.-b). It publishes information for students on its main website and on several separate portals:
-
--   an EBSU portal for student login and admission status;
--   a registration portal for admission applications and acceptance fees;
--   a transcript application portal;
--   an online services portal;
--   a learning management system (Ebonyi State University, n.d.-c).
+The university now lists ten faculties, from Science and Engineering to Law and Clinical Medicine (Ebonyi State University, n.d.-b). It publishes information for students on its main website and on several separate portals: an EBSU portal for student login and admission status; a registration portal for admission applications and acceptance fees; a transcript application portal; an online services portal; and a learning management system (Ebonyi State University, n.d.-c).
 
 This information is valuable but spread out, and a student has to know which site or office holds which answer.
 
@@ -242,14 +229,7 @@ Students who need information about EBSU face several difficulties:
 4.  **General-purpose generative chatbots are not a safe substitute.** They need internet access, and a generated answer about a local fee or deadline may sound confident but be wrong, with no source the student can check.
 5.  **Staff cannot see what students need.** When questions go to many offices by phone, email and in person, nobody has a record of which questions are asked most often or which ones the university's published information fails to answer.
 
-No conversational enquiry service was found among the official EBSU pages consulted for this study. There is therefore a need for an enquiry system that is:
-
--   available at any time;
--   understands the way students actually write;
--   answers only from official information, with sources;
--   says honestly when it does not know and points the student to the right office;
--   can be maintained by university staff without programming;
--   works even where internet access is unreliable.
+No conversational enquiry service was found among the official EBSU pages consulted for this study. There is therefore a need for an enquiry system that is available at any time; understands the way students actually write; answers only from official information, with sources; says honestly when it does not know and points the student to the right office; can be maintained by university staff without programming; and works even where internet access is unreliable.
 
 ## 1.3 Aim and Objectives of the Study
 
@@ -275,35 +255,13 @@ The specific objectives are:
 
 ## 1.5 Scope of the Study
 
-The study covers the design, implementation and evaluation of an enquiry chatbot for EBSU with two kinds of users:
+The study covers the design, implementation and evaluation of an enquiry chatbot for EBSU with two kinds of users: students, both prospective and current; and staff administrators, who maintain the knowledge base.
 
--   students, both prospective and current;
--   staff administrators, who maintain the knowledge base.
-
-The knowledge base covers eleven topics:
-
--   admission (Post-UTME screening, cut-off marks, direct entry, supplementary admission, acceptance and documentation);
--   school fees and payment;
--   portal registration;
--   faculties, departments and courses;
--   postgraduate studies;
--   examinations and results;
--   transcripts and certificates;
--   hostels;
--   student life;
--   contacts;
--   general information about the university.
+The knowledge base covers eleven topics: admission (Post-UTME screening, cut-off marks, direct entry, supplementary admission, acceptance and documentation); school fees and payment; portal registration; faculties, departments and courses; postgraduate studies; examinations and results; transcripts and certificates; hostels; student life; contacts; and general information about the university.
 
 The chatbot understands English questions, including Nigerian Pidgin expressions, SMS abbreviations and common misspellings.
 
-The study does not cover:
-
--   personal student records (such as individual results or fee balances);
--   making payments;
--   signing in to the university's portals;
--   voice input;
--   languages other than English and Pidgin;
--   information about other institutions.
+The study does not cover: personal student records (such as individual results or fee balances), making payments, signing in to the university's portals, voice input, languages other than English and Pidgin and information about other institutions.
 
 The system is deployed on a single computer and does not require the internet. An optional feature can reword answers with an online language model when a connection and an access key are available.
 
@@ -356,14 +314,7 @@ The system is deployed on a single computer and does not require the internet. A
 
 ## 2.1 Introduction
 
-This chapter reviews the literature on which the project is built:
-
--   the concepts behind conversational agents;
--   the main ways chatbots are built;
--   the use of chatbots in higher education and a review of related systems;
--   the retrieval and embedding techniques used in this work;
--   the problem of informal and Pidgin text;
--   the methods used to evaluate enquiry chatbots.
+This chapter reviews the literature on which the project is built: the concepts behind conversational agents, the main ways chatbots are built, the use of chatbots in higher education and a review of related systems, the retrieval and embedding techniques used in this work, the problem of informal and Pidgin text and the methods used to evaluate enquiry chatbots.
 
 The chapter ends by identifying the gap that this project addresses.
 
@@ -373,20 +324,13 @@ The chapter ends by identifying the gap that this project addresses.
 
 A chatbot is a program that holds a conversation with a human user in natural language, by text or by voice (Adamopoulou & Moussiades, 2020a). Turing (1950) proposed judging whether a machine can think by whether its conversation can be told apart from a person's. Weizenbaum's (1966) ELIZA showed that simple keyword rules could produce surprisingly convincing dialogue. ELIZA also introduced a design principle that remains useful: keep the conversational content (its "script") separate from the program that uses it.
 
-Chatbots are commonly divided by purpose:
-
--   open-domain chatbots, which converse about anything;
--   task-oriented or closed-domain chatbots, which help users complete a task or find information in one area.
+Chatbots are commonly divided by purpose: open-domain chatbots, which converse about anything; and task-oriented or closed-domain chatbots, which help users complete a task or find information in one area.
 
 A university enquiry chatbot is closed-domain. It succeeds when it gives a correct, current answer about the institution, or sends the user to someone who can.
 
 ### 2.2.2 Natural language processing
 
-Natural language processing (NLP) is the branch of artificial intelligence concerned with getting computers to analyse and produce human language. An enquiry chatbot uses NLP to:
-
--   clean and normalise the user's text;
--   represent it in a form a computer can compare;
--   decide which stored question it most resembles.
+Natural language processing (NLP) is the branch of artificial intelligence concerned with getting computers to analyse and produce human language. An enquiry chatbot uses NLP to clean and normalise the user's text, represent it in a form a computer can compare and decide which stored question it most resembles.
 
 It does not need full understanding of grammar or meaning. Robust matching of a question to a known question is enough.
 
@@ -409,10 +353,7 @@ Representing text by its character n-grams addresses spelling variation. N-grams
 
 The Transformer architecture models a sentence by letting every word attend to every other word (Vaswani et al., 2017). BERT pre-trained a deep bidirectional Transformer on large text collections and set new standards on many language tasks (Devlin et al., 2018).
 
-Comparing two sentences directly with BERT is slow. Sentence-BERT therefore fine-tuned BERT-style networks so that each sentence maps to a single vector, and similar sentences have a high cosine similarity (Reimers & Gurevych, 2019). This makes it possible to:
-
--   compute the vectors of all stored questions once;
--   compare a new question with all of them in milliseconds.
+Comparing two sentences directly with BERT is slow. Sentence-BERT therefore fine-tuned BERT-style networks so that each sentence maps to a single vector, and similar sentences have a high cosine similarity (Reimers & Gurevych, 2019). This makes it possible to compute the vectors of all stored questions once and compare a new question with all of them in milliseconds.
 
 MiniLM compresses large Transformers into much smaller models with little loss in quality (Wang et al., 2020). The all-MiniLM-L6-v2 model used in this project is a six-layer sentence-embedding model of this family that produces 384-dimensional vectors. It is small enough to run on a laptop processor without a graphics card.
 
@@ -426,19 +367,13 @@ For a retrieval chatbot, the confidence is the similarity score of the best matc
 
 ### 2.3.1 The vector space model of retrieval
 
-The matching component of this project rests on the vector space model described in Section 2.2.3. Questions are represented as vectors, and the answer to the stored question with the highest cosine similarity is retrieved. Two kinds of vectors are combined:
-
--   dense sentence embeddings, which capture meaning;
--   sparse character n-gram TF-IDF vectors, which capture spelling.
+The matching component of this project rests on the vector space model described in Section 2.2.3. Questions are represented as vectors, and the answer to the stored question with the highest cosine similarity is retrieved. Two kinds of vectors are combined: dense sentence embeddings, which capture meaning; and sparse character n-gram TF-IDF vectors, which capture spelling.
 
 The theory's main assumption is that questions which are close in vector space ask for the same information. The evaluation in Chapter Four tests how far that assumption holds for EBSU questions.
 
 ### 2.3.2 Technology Acceptance Model
 
-The Technology Acceptance Model holds that people's intention to use a system depends mainly on two perceptions (Davis, 1989):
-
--   its perceived usefulness;
--   its perceived ease of use.
+The Technology Acceptance Model holds that people's intention to use a system depends mainly on two perceptions (Davis, 1989): its perceived usefulness and its perceived ease of use.
 
 The model guided two parts of this project:
 
@@ -507,17 +442,9 @@ Three observations follow from the related works:
 
 ## 2.7 Handling Nigerian Pidgin, Abbreviations and Misspellings
 
-Nigerian Pidgin is widely used in everyday communication and online. NLP research on it has grown, including:
+Nigerian Pidgin is widely used in everyday communication and online. NLP research on it has grown, including: studies of code-switching in Nigerian online discussions (Ndubuisi-Obi et al., 2019); unsupervised translation between West African Pidgin and English (Ogueji & Ahia, 2019); and sentiment resources for Nigerian Pidgin and Nigerian languages (Oyewusi et al., 2020; Muhammad et al., 2022).
 
--   studies of code-switching in Nigerian online discussions (Ndubuisi-Obi et al., 2019);
--   unsupervised translation between West African Pidgin and English (Ogueji & Ahia, 2019);
--   sentiment resources for Nigerian Pidgin and Nigerian languages (Oyewusi et al., 2020; Muhammad et al., 2022).
-
-These studies confirm that standard English models handle Pidgin poorly. Large Pidgin translation models are beyond the scope and hardware of an enquiry chatbot, however. A simpler and transparent approach is to normalise the most common Pidgin expressions and SMS abbreviations into standard English before matching:
-
--   "wetin" becomes "what";
--   "abeg" becomes "please";
--   "4" becomes "for" between words.
+These studies confirm that standard English models handle Pidgin poorly. Large Pidgin translation models are beyond the scope and hardware of an enquiry chatbot, however. A simpler and transparent approach is to normalise the most common Pidgin expressions and SMS abbreviations into standard English before matching: "wetin" becomes "what", "abeg" becomes "please" and "4" becomes "for" between words.
 
 Remaining misspellings are corrected against the chatbot's own vocabulary, and character n-grams absorb what is left. The lexicon is a data file that staff can extend, in the same way as the knowledge base.
 
@@ -534,13 +461,7 @@ Response time on the deployment hardware should also be reported. A further requ
 
 ## 2.9 Summary of the Literature and the Research Gap
 
-The literature shows that:
-
--   chatbots can usefully answer routine student questions;
--   retrieval over curated content is the most accountable way to answer factual institutional questions;
--   sentence embeddings make paraphrase matching practical on modest hardware;
--   out-of-scope questions must be handled explicitly;
--   evaluation is often the weakest part of educational chatbot studies.
+The literature shows that: chatbots can usefully answer routine student questions, retrieval over curated content is the most accountable way to answer factual institutional questions, sentence embeddings make paraphrase matching practical on modest hardware, out-of-scope questions must be handled explicitly and evaluation is often the weakest part of educational chatbot studies.
 
 In the literature reviewed, no system combines all of the following for a Nigerian university:
 
@@ -741,11 +662,7 @@ Figure 3.5: Flowchart of the answering algorithm
 
 score(*q*, *v*) = α · cos(*E*(*q*), *E*(*v*)) + (1 − α) · cos(*C*(*q*), *C*(*v*)) (3.1)
 
-where:
-
--   *E*(·) is the 384-dimensional all-MiniLM-L6-v2 sentence embedding;
--   *C*(·) is the TF-IDF vector of character 3- to 5-grams, with sublinear term frequency;
--   α = 0.6 was chosen on the development set.
+where: *E*(·) is the 384-dimensional all-MiniLM-L6-v2 sentence embedding; *C*(·) is the TF-IDF vector of character 3- to 5-grams, with sublinear term frequency; and α = 0.6 was chosen on the development set.
 
 N-grams that never occur in the knowledge base still count towards the length of the question's vector. Questions full of unfamiliar words therefore score lower, which helps reject off-topic questions. An entry's score is the score of its best-matching wording.
 
@@ -848,14 +765,7 @@ Table 3.5: Structure of the chat_logs table
 
 ## 3.9 Knowledge Base Design
 
-Each knowledge base entry holds:
-
--   one main question;
--   alternative wordings;
--   one answer;
--   its source (address, title and date);
--   the responsible office;
--   a confidence level and a curator's note.
+Each knowledge base entry holds: one main question; alternative wordings; one answer; its source (address, title and date); the responsible office; and a confidence level and a curator's note.
 
 Alternative wordings let one answer match many phrasings. For example, "How much is the EBSU Post-UTME form?" is also stored as "How much is the EBSU Post-UTME screening fee?" and "What is the price of the EBSU screening form?".
 
@@ -882,17 +792,7 @@ Table 3.3: Knowledge base contents by topic
 
 The uneven spread reflects what the official pages publish. Admission is well documented: Post-UTME notices, cut-off marks for each faculty, acceptance and documentation. Hostels and examinations are barely covered. This is why "Hostels" has a single entry and why hostel fees appear on the missing-facts list.
 
-Nine offices are defined for referrals:
-
--   School of Postgraduate Studies;
--   Transcript Application Portal support;
--   Admissions support;
--   International Office;
--   University Library;
--   Health Services and Security;
--   ICT Support;
--   Bursary Unit;
--   general enquiries.
+Nine offices are defined for referrals: School of Postgraduate Studies, Transcript Application Portal support, Admissions support, International Office, University Library, Health Services and Security, ICT Support, Bursary Unit and general enquiries.
 
 Each office has routing keywords and only the contact details found on official pages. Where none were found, as for the Bursary Unit, the chatbot says so rather than showing an unverified number.
 
@@ -900,27 +800,13 @@ The lexicon of Pidgin and SMS forms has 70 phrases and 144 single words, plus 37
 
 ## 3.10 Interface Design
 
-The interface was designed in light mode with a warm off-white background and a burnt-orange accent, using plain words throughout:
+The interface was designed in light mode with a warm off-white background and a burnt-orange accent, using plain words throughout: "answer line" instead of "threshold" and "Why this answer?" instead of "similarity scores".
 
--   "answer line" instead of "threshold";
--   "Why this answer?" instead of "similarity scores".
-
-**The student chat** (Figure 4.7) has three panels on a laptop:
-
--   navigation on the left, with a *Works without internet* card;
--   the conversation in the middle, with a question box at the bottom;
--   the student's recent questions on the right.
+**The student chat** (Figure 4.7) has three panels on a laptop: navigation on the left, with a *Works without internet* card; the conversation in the middle, with a question box at the bottom; and the student's recent questions on the right.
 
 On a phone, the side panels fold away.
 
-Each answer appears as a card with:
-
--   a topic label;
--   the answer;
--   the source page;
--   related questions;
--   buttons to rate or copy the answer;
--   a "Why this answer?" panel.
+Each answer appears as a card with a topic label, the answer, the source page, related questions, buttons to rate or copy the answer and a "Why this answer?" panel.
 
 A fallback appears as a card that names the best office and its contacts.
 
@@ -930,17 +816,9 @@ A fallback appears as a card that names the best office and its contacts.
 
 ### 3.11.1 Question sets
 
-Two sets of questions with known correct answers were prepared (Table 3.6). They were written to imitate how students phrase enquiries, in four styles:
+Two sets of questions with known correct answers were prepared (Table 3.6). They were written to imitate how students phrase enquiries, in four styles: plain English, Nigerian Pidgin, misspelt and SMS-abbreviated.
 
--   plain English;
--   Nigerian Pidgin;
--   misspelt;
--   SMS-abbreviated.
-
-The writers were shown each entry's main question and answer but not its stored alternative wordings. Each set also contains out-of-scope questions of two kinds:
-
--   off-topic ones, such as JAMB registration or the weather;
--   EBSU-related ones the knowledge base cannot answer, such as hostel fees or the convocation date.
+The writers were shown each entry's main question and answer but not its stored alternative wordings. Each set also contains out-of-scope questions of two kinds: off-topic ones, such as JAMB registration or the weather; and EBSU-related ones the knowledge base cannot answer, such as hostel fees or the convocation date.
 
 Every one of the 106 entries is the correct answer for at least one test question.
 
@@ -961,32 +839,9 @@ Table 3.6: Development and test question sets
 
 ### 3.11.2 Measures
 
-For each question, the system's best match and its score are recorded. Given the threshold, each question then falls into one of five outcomes:
+For each question, the system's best match and its score are recorded. Given the threshold, each question then falls into one of five outcomes: answered correctly, answered wrongly, fell back although answerable, out of scope and correctly declined and out of scope but answered.
 
--   answered correctly;
--   answered wrongly;
--   fell back although answerable;
--   out of scope and correctly declined;
--   out of scope but answered.
-
-The measures in Table 3.7 follow from these counts.
-
-Table 3.7: Evaluation measures
-
-| **Measure**            | **Definition**                                                                                                          |
-|--------------------|----------------------------------------------------|
-| Top-1 accuracy         | Answerable questions whose best match is the correct entry, divided by all answerable questions (ignores the threshold) |
-| Top-3 accuracy         | Answerable questions with the correct entry among the three best matches                                                |
-| Mean reciprocal rank   | Average of 1 / (rank of the correct entry) over answerable questions                                                    |
-| Answered correctly     | Answerable questions answered with the correct entry (best match correct and score at least the threshold)              |
-| Wrong answers          | Answerable questions answered with a wrong entry                                                                        |
-| In-scope fallback rate | Answerable questions that fell back                                                                                     |
-| Out-of-scope declined  | Out-of-scope questions that fell back, divided by all out-of-scope questions                                            |
-| Fallback rate          | All questions that fell back, divided by all questions                                                                  |
-| Overall accuracy       | (Answered correctly + out-of-scope declined) divided by all questions                                                   |
-| Confusion summary      | Count of questions by correct topic (rows) and the topic of the answer given, or fallback (columns)                     |
-
-: Table 3.7: Evaluation measures
+From these counts: top-1 accuracy is the share of answerable questions whose best match is correct (ignoring the threshold); top-3 accuracy counts the correct entry anywhere in the three best matches; mean reciprocal rank averages 1/(rank of the correct entry); answered correctly, wrong answers and in-scope fallback divide by the answerable questions; out-of-scope declined divides by the out-of-scope questions; the fallback rate and overall accuracy (answered correctly plus out-of-scope declined) divide by all questions; and the confusion summary counts questions by correct topic against the topic of the answer given.
 
 ### 3.11.3 Tuning and comparison
 
@@ -1004,11 +859,7 @@ The test set was then run once on the final system and on five simpler systems. 
 
 ### 3.11.4 User evaluation
 
-A short questionnaire (Appendix D) will be given to students after they use the chatbot for set tasks. It contains:
-
--   the ten statements of the System Usability Scale;
--   task-specific statements on usefulness, trust and ease of use;
--   open questions.
+A short questionnaire (Appendix D) will be given to students after they use the chatbot for set tasks. It contains: the ten statements of the System Usability Scale; task-specific statements on usefulness, trust and ease of use; and open questions.
 
 The SUS score is computed with the standard formula (Brooke, 1996).
 
@@ -1016,13 +867,7 @@ The SUS score is computed with the standard formula (Brooke, 1996).
 
 ## 4.1 Introduction
 
-This chapter describes:
-
--   how the design in Chapter Three was implemented, and the tools used;
--   the tests carried out;
--   the results of the evaluation on the held-out test set, with an analysis of the errors;
--   screenshots of the working system;
--   the user evaluation, which is still to be carried out.
+This chapter describes: how the design in Chapter Three was implemented, and the tools used; the tests carried out; the results of the evaluation on the held-out test set, with an analysis of the errors; screenshots of the working system; and the user evaluation, which is still to be carried out.
 
 ## 4.2 Development and Deployment Environment
 
@@ -1073,14 +918,7 @@ Table 4.2: Tools and libraries
 
 ### 4.4.1 Knowledge base and loading
 
-The knowledge base is written in `knowledge/knowledge_base.json`. Each entry holds:
-
--   an identifier and a topic;
--   the main question and its alternative wordings;
--   the answer;
--   the source (address, title and date);
--   the responsible office;
--   a confidence level, a "checked on" date and a curator's note.
+The knowledge base is written in `knowledge/knowledge_base.json`. Each entry holds: an identifier and a topic; the main question and its alternative wordings; the answer; the source (address, title and date); the responsible office; and a confidence level, a "checked on" date and a curator's note.
 
 Offices are kept in `knowledge/offices.json`, and the Pidgin and SMS lexicon in `knowledge/lexicon.json`. On start-up, the installer loads these files into the SQLite database. The files are reloaded only when they have changed and no staff edits in the database would be lost. Staff edits made in the console are kept.
 
@@ -1107,22 +945,13 @@ The sentence vector of every stored wording is cached in the database, so restar
 
 ### 4.4.4 Retriever
 
-The retriever (`backend/app/retriever.py`) holds a matrix of the 384 wording vectors and a sparse character n-gram TF-IDF index. For a question it computes:
-
--   the dense similarity with every wording, as one matrix product;
--   the n-gram similarity, by walking the index's posting lists.
+The retriever (`backend/app/retriever.py`) holds a matrix of the 384 wording vectors and a sparse character n-gram TF-IDF index. For a question it computes: the dense similarity with every wording, as one matrix product; and the n-gram similarity, by walking the index's posting lists.
 
 It blends the two with weight α and takes each entry's best wording. With 384 wordings, ranking all 106 entries takes a few milliseconds.
 
 ### 4.4.5 Chat engine
 
-The chat engine (`backend/app/engine.py`) implements the decision step:
-
--   small talk;
--   the other-institution guard;
--   the answer threshold;
--   office routing;
--   logging.
+The chat engine (`backend/app/engine.py`) implements the decision step: small talk, the other-institution guard, the answer threshold, office routing and logging.
 
 It also groups the review queue: unanswered questions whose sentence vectors have a cosine similarity of at least 0.82 are shown as one item with a count, so staff deal with each underlying need once.
 
@@ -1132,32 +961,15 @@ When staff choose **Add as a wording**, the question is added to the chosen entr
 
 The server (`backend/app/main.py`) offers a JSON API.
 
-The public endpoints are:
+The public endpoints are `GET /api/meta`, `GET /api/questions`, `GET /api/topics/{topic}` and `GET /api/offices`; `POST /api/chat` to ask a question; and `POST /api/feedback` to rate an answer.
 
--   `GET /api/meta`, `GET /api/questions`, `GET /api/topics/{topic}` and `GET /api/offices`;
--   `POST /api/chat` to ask a question;
--   `POST /api/feedback` to rate an answer.
-
-The staff endpoints are under `/api/admin/`:
-
--   sign-in, sign-out and password change;
--   statistics;
--   answers (list, create, update, delete, try);
--   the chat log and the review queue;
--   the evaluation (view and run);
--   sources and offices;
--   import and export.
+The staff endpoints are under `/api/admin/`: sign-in, sign-out and password change; statistics; answers (list, create, update, delete, try); the chat log and the review queue; the evaluation (view and run); sources and offices; and import and export.
 
 Every staff endpoint checks the session cookie. Passwords are stored as PBKDF2-SHA256 hashes with a random salt and 200,000 iterations. The same server also serves the exported web pages.
 
 ### 4.4.7 Student interface and staff console
 
-The student pages are:
-
--   the chat (Figures 4.7 to 4.11);
--   browse topics (Figure 4.12);
--   offices and contacts (Figure 4.13);
--   an explanation of how the bot works.
+The student pages are the chat (Figures 4.7 to 4.11), browse topics (Figure 4.12), offices and contacts (Figure 4.13) and an explanation of how the bot works.
 
 The chat keeps the student's recent questions in the browser's own storage. Nothing about the student is sent to the server except the question and a random session identifier.
 
@@ -1181,29 +993,9 @@ The staff console has seven pages (Figures 4.14 to 4.21). Its charts follow one 
 
 Eighteen automated tests (pytest) run against a temporary database. All 18 pass.
 
-Seven test the normaliser:
+Seven test the normaliser: Pidgin phrases and words, SMS abbreviations, spelling correction against the bot's vocabulary, no correction of unrelated words, digits as words only between words, "DE" read as direct entry and reporting of changes.
 
--   Pidgin phrases and words;
--   SMS abbreviations;
--   spelling correction against the bot's vocabulary;
--   no correction of unrelated words;
--   digits as words only between words;
--   "DE" read as direct entry;
--   reporting of changes.
-
-Eleven test the API:
-
--   health check;
--   answers carry a source;
--   a Pidgin question is answered;
--   an off-topic question falls back with an office;
--   another institution is declined;
--   small talk;
--   feedback;
--   staff pages require sign-in;
--   an answer added by staff is then given to students;
--   an unanswered question is queued and can be resolved;
--   export and statistics.
+Eleven test the API: health check, answers carry a source, a Pidgin question is answered, an off-topic question falls back with an office, another institution is declined, small talk, feedback, staff pages require sign-in, an answer added by staff is then given to students, an unanswered question is queued and can be resolved and export and statistics.
 
 ### 4.5.2 Functional test cases
 
@@ -1232,7 +1024,7 @@ Table 4.3: System test cases
 
 ### 4.6.1 Headline results
 
-The final system was run once on the held-out test set of 282 questions, with the settings chosen on the development set (α = 0.6, θ = 0.51). Table 4.4 and Figure 4.1 give the results.
+The final system was run once on the held-out test set of 282 questions, with the settings chosen on the development set (α = 0.6, θ = 0.51). Table 4.4 gives the results.
 
 Table 4.4: Results on the held-out test set
 
@@ -1264,7 +1056,7 @@ With the threshold applied, 80.7% of answerable questions were answered correctl
 
 ### 4.6.2 Comparison with simpler approaches
 
-Table 4.5 and Figure 4.2 compare the full system with five simpler approaches. Each was run on the same test set, with its own threshold chosen on the development set.
+Table 4.5 compares the full system with five simpler approaches. Each was run on the same test set, with its own threshold chosen on the development set.
 
 Table 4.5: Comparison with simpler approaches (test set)
 
@@ -1319,16 +1111,7 @@ Figure 4.3: Accuracy by topic
 
 Five topics were answered perfectly. Admission, the largest topic, was the hardest, at 68.3%.
 
-The confusion summary (Figure 4.6) shows why. Most admission errors are confusions between neighbouring admission entries, not with other topics. Eleven of the 19 admission errors involve the family of cut-off mark entries, which differ only in the course or the session they cover:
-
--   the general cut-off;
--   Medicine;
--   Nursing and Medical Laboratory Science;
--   Law;
--   Accountancy and management;
--   Mass Communication and social sciences;
--   Education and Agriculture;
--   the previous session.
+The confusion summary (Figure 4.6) shows why. Most admission errors are confusions between neighbouring admission entries, not with other topics. Eleven of the 19 admission errors involve the family of cut-off mark entries, which differ only in the course or the session they cover: the general cut-off, Medicine, Nursing and Medical Laboratory Science, Law, Accountancy and management, Mass Communication and social sciences, Education and Agriculture and the previous session.
 
 Across all topics, 26 of the 35 wrong answers came from a neighbouring entry in the same topic. Hostels has only two answerable questions, so its 50% says little.
 
@@ -1359,17 +1142,9 @@ Pidgin was the hardest style, at 71.4%. Pidgin sentences often differ from Engli
 
 ### 4.6.5 Choice of the answer threshold
 
-Figure 4.5 shows what happens on the test set as the threshold moves. Raising it:
+Figure 4.5 shows what happens on the test set as the threshold moves. Raising it declines more out-of-scope questions and gives fewer wrong answers, but sends more answerable questions to an office.
 
--   declines more out-of-scope questions;
--   gives fewer wrong answers;
--   but sends more answerable questions to an office.
-
-For example:
-
--   at a threshold of 0.40, overall accuracy is 73.8%, with 47.1% of out-of-scope questions declined;
--   at 0.60, it is 73.8% again, but 33.0% of all questions fall back;
--   at 0.70, wrong answers fall to 4.2%, but only 49.1% of answerable questions are answered correctly.
+For example: at a threshold of 0.40, overall accuracy is 73.8%, with 47.1% of out-of-scope questions declined; at 0.60, it is 73.8% again, but 33.0% of all questions fall back; and at 0.70, wrong answers fall to 4.2%, but only 49.1% of answerable questions are answered correctly.
 
 ![Figure 4.5: Effect of the answer threshold on the test set](./media/rId127.png){width="5.7in" height="3.546666666666667in"}
 
@@ -1379,23 +1154,6 @@ The threshold of 0.51 was chosen on the development set, where it gave 87.3% ove
 
 ### 4.6.6 Error analysis
 
-Table 4.8 gives typical errors from the test set.
-
-Table 4.8: Examples of errors on the test set
-
-| **Question (style)**                                                                           | **Correct answer**                                      | **What the bot did**                                  | **Cause**                                                                               |
-|-------------------|------------------|-------------------|-----------------|
-| Wetin be cut off for mass comm for EBSU? (Pidgin)                                              | Cut-off mark for Mass Communication and social sciences | Gave the general cut-off mark (score 0.62)            | Neighbouring entries share most words; this pair was declared as overlapping in advance |
-| EBSU offered me admission on CAPS. How many days do I have before the offer expires? (English) | How long do I have to accept my admission on JAMB CAPS? | Gave "How do I check my admission status?" (0.65)     | Paraphrase with few shared words                                                        |
-| I don pay acceptance fee, where I go print my admission letter? (Pidgin)                       | How do I print my admission letter?                     | Gave "How do I pay my acceptance fee?" (0.71)         | Two topics in one question; the first one dominated                                     |
-| Dem don admit me for EBSU o! Wetin be the next step? (Pidgin)                                  | I have been admitted. What should I do next?            | Fell back (0.44)                                      | Pidgin sentence structure                                                               |
-| How much is hostel accommodation for 100 level students at EBSU? (out of scope)                | Not in the knowledge base                               | Gave the international students' hostel answer (0.70) | Missing fact with a closely related entry                                               |
-| Who is the Chancellor of Ebonyi State University? (out of scope)                               | Not in the knowledge base                               | Gave the Vice-Chancellor answer (0.82)                | One word apart from a stored question                                                   |
-| When EBSU convocation go hold this year? (out of scope)                                        | Not in the knowledge base                               | Gave the last matriculation ceremony (0.52)           | Related ceremony; just above the threshold                                              |
-| How do I register for JAMB UTME 2027? (out of scope)                                           | Not in the knowledge base                               | Gave how to apply for the Post-UTME (0.61)            | JAMB question close to an EBSU admission entry                                          |
-
-: Table 4.8: Examples of errors on the test set
-
 The errors fall into three groups:
 
 1.  **Neighbouring entries.** 26 of the 35 wrong answers were confusions within the same topic, mostly among the cut-off mark entries. Merging closely related entries into one answer would remove most of these. For example, a single cut-off mark answer could list every course.
@@ -1404,21 +1162,9 @@ The errors fall into three groups:
 
 The same pattern appears outside the test set. "How do I register my courses?" is answered with the library registration entry, because the knowledge base has no answer on course registration. The most effective improvement is therefore to fill the missing facts, not to change the algorithm.
 
-### 4.6.7 Response time
+### 4.6.7 Threats to validity
 
-Response times were measured inside the chat engine, without caching, over the whole test set:
-
--   mean 6.0 ms;
--   median 5.8 ms;
--   95th percentile 7.9 ms.
-
-This includes normalisation, embedding the question, scoring all 384 wordings and making the decision. Including the browser and network, answers appear instantly to the user.
-
-### 4.6.8 Threats to validity
-
--   **Who wrote the questions.** The development and test questions were written to imitate students, not collected from students. Real questions may be longer, mix several requests or use expressions not covered. The chat log of a real deployment will show this.
--   **Overlaps.** One test question ("Can I study Computer Science Education at EBSU?") coincides with a stored wording. Two out-of-scope questions appear in both the development and test sets. These three questions are 1.1% of the test set and do not change the conclusions.
--   **Facts not checked against the live pages.** The facts were collected from search-engine excerpts. The evaluation measures whether the bot finds the right entry, not whether each entry is still current. Each entry must be checked against its live page (Section 5.3).
+The response times above were measured inside the chat engine without caching, and include normalisation, embedding, scoring all 384 wordings and the decision. Three threats to validity remain. The test questions were written to imitate students rather than collected from them; one test question coincides with a stored wording and two out-of-scope questions appear in both question sets (1.1% of the test set, too few to change the conclusions); and the evaluation measures whether the right entry is found, not whether each entry is still current, so every answer must be checked against its live page (Section 5.3).
 
 ## 4.7 Screenshots of the System
 
@@ -1521,18 +1267,9 @@ Table 4.9: System Usability Scale results (to be completed)
 
 ## 4.9 Discussion
 
-The results show that the chatbot meets its objectives:
+The results show that the chatbot meets its objectives: It answers most answerable questions correctly: 80.7%, or 82.5% top-1; It declines most questions it cannot answer: 70.0% of out-of-scope questions; It does both much better than keyword search: 78.0% overall against 61.7%; and It runs offline, replying in about 6 ms.
 
--   It answers most answerable questions correctly: 80.7%, or 82.5% top-1.
--   It declines most questions it cannot answer: 70.0% of out-of-scope questions.
--   It does both much better than keyword search: 78.0% overall against 61.7%.
--   It runs offline, replying in about 6 ms.
-
-The error analysis shows where the remaining errors come from:
-
--   closely related entries;
--   questions about information the university has not published;
--   Pidgin sentence structure.
+The error analysis shows where the remaining errors come from closely related entries, questions about information the university has not published and Pidgin sentence structure.
 
 All three are fixed by improving the content, which staff can do through the console without changing the program. This is the main practical strength of a retrieval design: the system improves as the knowledge base improves, and every answer stays traceable to an official source.
 
@@ -1559,20 +1296,9 @@ The analysis and design (Chapter Three) set out:
 -   the database and the knowledge base;
 -   an evaluation plan with separate development and test sets.
 
-The implementation (Chapter Four) produced a working system:
+The implementation (Chapter Four) produced a working system: a student chat and a staff console, 106 answers in 384 wordings from 47 official pages, 18 passing automated tests and a one-command installer.
 
--   a student chat and a staff console;
--   106 answers in 384 wordings from 47 official pages;
--   18 passing automated tests;
--   a one-command installer.
-
-It runs on one laptop without internet. On 282 held-out questions, it reached:
-
--   82.5% top-1 accuracy;
--   80.7% of answerable questions answered correctly;
--   70.0% of out-of-scope questions declined;
--   78.0% overall accuracy, against 61.7% for keyword search;
--   a median response time of 5.8 ms.
+It runs on one laptop without internet. On 282 held-out questions, it reached: 82.5% top-1 accuracy; 80.7% of answerable questions answered correctly; 70.0% of out-of-scope questions declined; 78.0% overall accuracy, against 61.7% for keyword search; and a median response time of 5.8 ms.
 
 ## 5.2 Conclusion
 

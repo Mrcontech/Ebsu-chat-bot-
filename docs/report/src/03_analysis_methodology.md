@@ -6,10 +6,7 @@ This chapter presents the methodology used to carry out the study and a detailed
 
 ### 3.1.1 Choice of methodology
 
-A methodology is the set of steps and practices used to plan, build and evaluate a system. This study adopted the **iterative and incremental prototyping methodology**. Under this methodology:
-- a working core of the system is built early;
-- the system is then extended in short cycles;
-- each cycle ends with a test that shows whether the change improved the system.
+A methodology is the set of steps and practices used to plan, build and evaluate a system. This study adopted the **iterative and incremental prototyping methodology**. Under this methodology: a working core of the system is built early, the system is then extended in short cycles and each cycle ends with a test that shows whether the change improved the system.
 
 The methodology was chosen over the linear waterfall model for two reasons:
 - **Matching quality could only be judged by experiment.** The quality of a chatbot's matching cannot be fully specified in advance. It is discovered by running the system on realistic questions and studying its errors, and each cycle of the prototyping methodology provides exactly that feedback.
@@ -21,19 +18,9 @@ Object-oriented ideas were used within the methodology: the system is organised 
 
 Figure 3.1 shows the phases. The first five phases form a cycle that was repeated until the results on the development question set stopped improving.
 
-![Figure 3.1: Iterative prototyping methodology used in the study](figures/fig_methodology.png){width=5.8in}
+![Figure 3.1: Iterative prototyping methodology used in the study](figures/fig_methodology.png){width=5.0in}
 
-1. **Requirements.** The topics students ask about, the users of the system (students and staff) and the official information sources were identified.
-2. **Quick design.** The architecture, the structure of the knowledge base and the screens were sketched.
-3. **Build prototype.** The prototype was built in four parts:
-   - the knowledge base of question-and-answer pairs;
-   - the matching engine;
-   - the student chat;
-   - the staff console.
-4. **Test on the development set.** The prototype was run on 142 development questions written in English, Pidgin, misspelt and SMS styles. Its errors were studied.
-5. **Refine.** The lexicon of Pidgin and SMS forms, the alternative wordings, the answer threshold and the blend of meaning and spelling scores were adjusted. A rule for questions about other universities was also added. The cycle then repeated.
-6. **Final evaluation.** When the design was frozen, the system was run once on a separate, held-out set of 282 test questions. The results are reported in Chapter Five.
-7. **Deployment.** The system was packaged so that one command installs and starts it on a laptop, with no internet connection needed after installation.
+The phases are: (1) requirements, identifying the topics students ask about, the users and the official sources; (2) quick design of the architecture, knowledge base and screens; (3) building the prototype (knowledge base, matching engine, student chat and staff console); (4) testing on 142 development questions and studying the errors; and (5) refining the lexicon, wordings, threshold, score blend and the rule for other universities, before the next cycle. When the design was frozen, (6) the system was run once on a held-out set of 282 test questions (Chapter Five), and (7) packaged so that one command installs and starts it on a laptop.
 
 ### 3.1.3 Methods of data collection
 
@@ -45,16 +32,11 @@ The live pages could not be opened from the development environment, so facts we
 
 **Gap analysis.** Information that students commonly need but that was not found on any official page was recorded separately, as were conflicts between pages (Appendix C).
 
-**Observation of existing channels.** The channels through which students currently obtain information were examined:
-- the main website;
-- the portals;
-- the contacts published for each office.
+**Observation of existing channels.** The channels through which students currently obtain information were examined: the main website, the portals and the contacts published for each office.
 
 This examination established the existing system described in Section 3.2.
 
-**Question sets.** Two sets of questions were written to imitate students' enquiries in four writing styles:
-- a development set of 142 questions, used for tuning;
-- a test set of 282 questions, used once for the final evaluation.
+**Question sets.** Two sets of questions were written to imitate students' enquiries in four writing styles: a development set of 142 questions, used for tuning; and a test set of 282 questions, used once for the final evaluation.
 
 They are described in Chapter Five.
 
@@ -66,31 +48,19 @@ They are described in Chapter Five.
 
 The existing system is not a single computer program. It is the set of channels through which a prospective or current EBSU student finds out information about the university. Figure 3.2 shows the five channels and the problems observed in each.
 
-![Figure 3.2: The existing system of student enquiry at EBSU](figures/fig_existing_system.png){width=6.2in}
+![Figure 3.2: The existing system of student enquiry at EBSU](figures/fig_existing_system.png){width=5.6in}
 
-**The EBSU main website.** The website, ebsu.edu.ng, publishes:
-- news and notices, such as Post-UTME screening and cut-off mark announcements;
-- pages about the university, its faculties and departments;
-- admission procedures and office pages.
+**The EBSU main website.** The website, ebsu.edu.ng, publishes news and notices, such as Post-UTME screening and cut-off mark announcements; pages about the university, its faculties and departments; and admission procedures and office pages.
 
 A student searches it with the site's keyword search or by browsing the menus.
 
-**The separate online portals.** EBSU operates several portals, each with its own purpose (Ebonyi State University, n.d.-c):
-- the EBSU Portal, for student login and admission status;
-- the Registration Portal, for admission applications, the acceptance fee and admission letters;
-- the Transcript Application Portal;
-- an online services portal, for eTranscript, eRecords, eClearance and eBursary;
-- the learning management system.
+**The separate online portals.** EBSU operates several portals, each with its own purpose (Ebonyi State University, n.d.-c): the EBSU Portal, for student login and admission status; the Registration Portal, for admission applications, the acceptance fee and admission letters; the Transcript Application Portal; an online services portal, for eTranscript, eRecords, eClearance and eBursary; and the learning management system.
 
 Notices relevant to students are sometimes posted on a portal rather than on the main website. For example, the notice to confirm course registration appears on the EBSU Portal.
 
 **The university offices.** The Admission Unit, the Bursary, the Registry, the ICT Centre, the School of Postgraduate Studies and other offices answer enquiries in person during working hours.
 
-**Telephone and e-mail.** Some offices publish an e-mail address or a telephone number, for example:
-- general enquiries through the Registrar;
-- ICT support for portal problems;
-- Transcript Portal support;
-- the School of Postgraduate Studies.
+**Telephone and e-mail.** Some offices publish an e-mail address or a telephone number, for example: general enquiries through the Registrar, ICT support for portal problems, Transcript Portal support and the School of Postgraduate Studies.
 
 Others, such as the Bursary and the Admission Unit, had no contact details on the pages examined.
 
@@ -111,25 +81,15 @@ Table: Table 3.1: Components of the existing system and their relationships
 | Telephone and e-mail | Remote access to offices | Depend on published contacts; replies are not recorded centrally |
 | Informal channels | Peer answers | Pass on information from the other channels, often without source or date |
 
-The key weakness in these relationships is that **no component connects the others**:
-- the student is the only link between the website, the portals and the offices;
-- there is no shared record of what students ask;
-- nothing ensures that the answer a student receives is current and official.
+The key weakness in these relationships is that **no component connects the others**: the student is the only link between the website, the portals and the offices; there is no shared record of what students ask; and nothing ensures that the answer a student receives is current and official.
 
 ### 3.2.3 Processing in the existing system
 
 Figure 3.3 shows the steps a student typically follows to answer a question under the existing system.
 
-![Figure 3.3: Flowchart of the existing enquiry process](figures/fig_existing_process.png){width=4.9in}
+![Figure 3.3: Flowchart of the existing enquiry process](figures/fig_existing_process.png){width=3.9in}
 
-1. The student searches the website and the portals by keyword.
-2. If the answer is found, the student reads the page. The page may be out of date, or may conflict with another page.
-3. If not, the student asks friends or a social media group. The answer there has no official source.
-4. If that answer cannot be trusted, the student calls, e-mails or travels to the office concerned.
-5. If the office is closed or unreachable, the student must try again later.
-6. Otherwise the student queues and gets an answer from a member of staff.
-
-At no point is the question recorded, so the university cannot learn which questions are asked most, or which ones its published information fails to answer.
+The student first searches the website and portals by keyword. If that fails, the student asks friends or social media, where answers carry no official source, and finally calls, e-mails or travels to the office, trying again later if it is closed. At no point is the question recorded, so the university cannot learn which questions are asked most, or which ones its published information fails to answer.
 
 ### 3.2.4 Advantages of the existing system
 
@@ -158,10 +118,7 @@ At no point is the question recorded, so the university cannot learn which quest
 
 The proposed system is a web-based, AI-powered enquiry chatbot: the EBSU Enquiry Bot. It gives students one place to ask questions about the university in their own words, in English, Nigerian Pidgin or SMS shorthand, with or without spelling errors.
 
-It answers from a curated knowledge base of official EBSU information:
-- 106 question-and-answer pairs;
-- 384 question wordings;
-- 47 official pages.
+It answers from a curated knowledge base of official EBSU information: 106 question-and-answer pairs, 384 question wordings and 47 official pages.
 
 Every answer shows the official page it came from. When the chatbot is not confident that it has the right answer, it does not guess. It says that it does not have the answer yet, gives the contact details of the most relevant office, and passes the question to staff for review.
 
@@ -171,7 +128,7 @@ A staff console lets authorised staff maintain the knowledge base, turn unanswer
 
 Figure 3.4 shows the components of the proposed system and how they relate. Table 3.2 describes each component.
 
-![Figure 3.4: Components of the proposed system and their relationships](figures/fig_proposed_system.png){width=6.2in}
+![Figure 3.4: Components of the proposed system and their relationships](figures/fig_proposed_system.png){width=5.6in}
 
 Table: Table 3.2: Components of the proposed system and their relationships
 
@@ -260,20 +217,7 @@ Non-functional requirements state how well the system must perform its functions
 
 ### 3.4.3 Hardware and software requirements
 
-Table 3.6 lists the hardware and software needed to run the system.
-
-Table: Table 3.6: Hardware and software requirements
-
-| Item | Requirement |
-|---|---|
-| Processor | Any 64-bit laptop or desktop processor (tested on a 4-core 2.8 GHz processor) |
-| Memory (RAM) | 4 GB or more recommended; the server process uses about 235 MB |
-| Disk space | About 1 GB for the first setup; about 330 MB to run |
-| Operating system | Windows 10 or 11, macOS or Linux |
-| Python | Version 3.10 or newer |
-| Node.js | Version 20.9 or newer, only to build the web pages on the first run |
-| Web browser | Any current browser (Chrome, Edge, Firefox, Safari) |
-| Internet | Only for the first installation |
+The system needs any 64-bit laptop or desktop with 4 GB of RAM (the server uses about 235 MB), about 1 GB of disk for the first setup, Windows, macOS or Linux, Python 3.10 or newer, Node.js 20.9 or newer for the first build only, and any current web browser. Internet access is needed only for the first installation.
 
 ## 3.5 Modelling of the Proposed System
 
@@ -281,28 +225,13 @@ Table: Table 3.6: Hardware and software requirements
 
 Figure 3.5 shows the two actors of the proposed system and their use cases.
 
-**Students** can:
-- ask a question;
-- pick a suggested question;
-- browse questions by topic;
-- open an answer's source;
-- see office contacts;
-- rate an answer;
-- ask again from their history.
+**Students** can ask a question, pick a suggested question, browse questions by topic, open an answer's source, see office contacts, rate an answer and ask again from their history.
 
 When no answer is found, "get an office referral" extends "ask a question".
 
-**Administrators** can:
-- sign in;
-- add, edit and delete answers;
-- review unanswered questions;
-- view the chat log;
-- run the evaluation;
-- view sources and gaps;
-- edit office contacts;
-- import and export answers.
+**Administrators** can sign in; add, edit and delete answers; review unanswered questions; view the chat log; run the evaluation; view sources and gaps; edit office contacts; and import and export answers.
 
-![Figure 3.5: Use case diagram of the proposed system](figures/fig_use_case.png){width=5.6in}
+![Figure 3.5: Use case diagram of the proposed system](figures/fig_use_case.png){width=4.6in}
 
 ### 3.5.2 Context diagram
 
@@ -311,18 +240,12 @@ The context diagram (Figure 3.6) shows the proposed system as a single process a
 - **the administrator**, who sends answers, office details and review decisions, and receives the chat log, unanswered questions and accuracy results;
 - **the official EBSU pages**, from which facts were collected before deployment.
 
-![Figure 3.6: Context diagram (level 0 data-flow diagram)](figures/fig_context_dfd.png){width=5.8in}
+![Figure 3.6: Context diagram (level 0 data-flow diagram)](figures/fig_context_dfd.png){width=4.8in}
 
 ### 3.5.3 Level 1 data-flow diagram
 
-Figure 3.7 breaks the system into its main processes:
-- normalising the question;
-- matching it against the knowledge base;
-- deciding and replying;
-- logging the exchange for review;
-- maintaining the knowledge base;
-- evaluating accuracy.
+Figure 3.7 breaks the system into its main processes: normalising the question, matching it against the knowledge base, deciding and replying, logging the exchange for review, maintaining the knowledge base and evaluating accuracy.
 
 It also shows the data stores each process reads and writes.
 
-![Figure 3.7: Level 1 data-flow diagram](figures/fig_level1_dfd.png){width=6.2in}
+![Figure 3.7: Level 1 data-flow diagram](figures/fig_level1_dfd.png){width=5.2in}

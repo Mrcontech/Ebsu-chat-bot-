@@ -1,7 +1,13 @@
 # APPENDICES
 
-{{between:# APPENDICES|<<END>>}}
+## Appendix A: Information Not Found on the Official Pages
+
+{{between:## Appendix C: Information Not Found on the Official Pages|Table C.2: Conflicts between official pages}}
+
+## Appendix B: Student Feedback Questionnaire
+
+{{between:## Appendix D: Student Feedback Questionnaire|## Appendix E: Installation and User Guide}}
 
 <!-- renumber:
-answering algorithm of Section 3.7.4 => answering algorithm of Section 4.3.1
+Table C.1 => Table A.1
 -->
